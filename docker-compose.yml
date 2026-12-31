@@ -1,14 +1,40 @@
 name: metas
 
+# Variáveis em .env (fora do Git):
+#   METAS_DADOS        pasta do banco SQLite e dos backups (ex.: /home/orlando/metas-dados)
+#   TUNNEL_TOKEN       token do túnel da Cloudflare (só em produção)
+#   COMPOSE_PROFILES   "producao" liga o cloudflared
+#   PORTA_LOCAL        porta de teste no servidor (padrão 8088)
+
 services:
+  api:
+    build:
+      context: .
+      dockerfile: api/Dockerfile
+    restart: unless-stopped
+    user: "1000:1000"
+    environment:
+      DB_PATH: /dados/metas.db
+      BACKUP_DIR: /dados/backups
+    volumes:
+      - ${METAS_DADOS:?Defina METAS_DADOS no arquivo .env}:/dados
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/api/health').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
   web:
     build: .
-    image: metas-web:local
     restart: unless-stopped
     # Só para testes no próprio servidor (curl http://127.0.0.1:8088).
     # O público chega pelo túnel da Cloudflare, sem porta aberta na rede.
     ports:
       - "127.0.0.1:${PORTA_LOCAL:-8088}:80"
+    depends_on:
+      api:
+        condition: service_healthy
     healthcheck:
       test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1/"]
       interval: 30s
@@ -16,10 +42,11 @@ services:
       retries: 3
 
   cloudflared:
+    profiles: ["producao"]
     image: cloudflare/cloudflared:2026.12.2
     command: tunnel --no-autoupdate run
     environment:
-      TUNNEL_TOKEN: ${TUNNEL_TOKEN:?Defina TUNNEL_TOKEN no arquivo .env}
+      TUNNEL_TOKEN: ${TUNNEL_TOKEN:-}
     restart: unless-stopped
     depends_on:
       web:

@@ -26,3 +26,6 @@ Thumbs.db
 
 # Servidor: marca do último deploy feito por deploy/atualizar.sh
 .ultimo-deploy
+
+# Banco local do servidor de desenvolvimento (npm run dev)
+.dev/

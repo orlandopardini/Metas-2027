@@ -1,6 +1,8 @@
 {
   "private": true,
+  "type": "module",
   "scripts": {
-    "test": "node --test"
+    "test": "node --disable-warning=ExperimentalWarning --test",
+    "dev": "node --disable-warning=ExperimentalWarning api/dev.mjs"
   }
 }

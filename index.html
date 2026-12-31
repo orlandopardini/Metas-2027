@@ -2,14 +2,13 @@
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101a35">
-  <meta name="description" content="Desafio Master-Prime 2027 — transforme suas metas em missões.">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#09152c">
+  <meta name="description" content="Desafio Master-Prime 2027: transforme suas metas em missões e dispute o ranking com seus amigos.">
   <title>Master-Prime 2027</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23ffd447' d='M2 2h28v28H2z'/%3E%3Cpath fill='%2309152c' d='M7 8h4v4h4v4h2v-4h4V8h4v16h-4v-8h-4v4h-2v-4h-4v8H7z'/%3E%3C/svg%3E">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Roboto+Condensed:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="preload" href="fonts/pixelify-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/roboto-condensed-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="tokens.css">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="character.css">
@@ -17,178 +16,334 @@
 <body>
   <a class="skip-link" href="#mainContent">Ir para o conteúdo</a>
   <div class="pixel-sky" aria-hidden="true"></div>
-  <div id="app" class="app-shell">
+
+  <div class="app-shell">
     <header class="topbar">
-      <a class="brand" href="#" data-nav="home" aria-label="Master-Prime início">
-        <span class="brand-mark">MP</span>
-        <span><b>MASTER-PRIME</b><small>SEASON 2027</small></span>
+      <a class="brand" href="#inicio" aria-label="Master-Prime, início">
+        <span class="brand-mark" aria-hidden="true">MP</span>
+        <span class="brand-text"><b>Master-Prime</b><small>Temporada 2027</small></span>
       </a>
-      <div class="top-stats hidden" id="topStats">
-        <div class="stat-chip"><span aria-hidden="true">🏆</span><b id="topCompleted">0/27</b><small>MISSÕES</small></div>
-        <div class="stat-chip"><span aria-hidden="true">⭐</span><b id="topXp">0</b><small>XP</small></div>
+      <div class="top-stats" id="topStats" hidden>
+        <span class="stat-chip"><small>Nível</small><b id="topLevel">1</b></span>
+        <span class="stat-chip"><small>XP</small><b id="topXp">0</b></span>
       </div>
-      <button class="icon-button mobile-menu hidden" id="mobileMenu" type="button" aria-label="Menu principal" aria-controls="mainNav" aria-expanded="false">☰</button>
-      <nav class="main-nav hidden" id="mainNav" aria-label="Navegação principal">
-        <button data-nav="home" class="nav-link active">⌂ INÍCIO</button>
-        <button data-nav="progress" class="nav-link">▥ MEU PROGRESSO</button>
-        <button data-nav="group" class="nav-link">♟ GRUPO</button>
-        <button id="logoutBtn" class="nav-link nav-logout">SAIR ↗</button>
+      <nav class="main-nav" id="mainNav" aria-label="Navegação principal" hidden>
+        <a class="nav-link" href="#inicio" data-view="home">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1 1 7h2v8h4v-5h2v5h4V7h2z"/></svg><span>Início</span>
+        </a>
+        <a class="nav-link" href="#missoes" data-view="goals">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2h12v2H2zm0 5h12v2H2zm0 5h8v2H2z"/></svg><span>Missões</span>
+        </a>
+        <a class="nav-link" href="#ranking" data-view="ranking">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1h10v2h2v4h-2v1h-1v1H9v2h2v2h1v2H4v-2h1v-2h2V9H4V8H3V7H1V3h2zm0 4h0V3H2v2zm10-2v2h1V3z"/></svg><span>Ranking</span>
+        </a>
+        <a class="nav-link" href="#perfil" data-view="profile">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 1h6v2h1v5h-1v1H5V8H4V3h1zM2 11h2v-1h8v1h2v4H2z"/></svg><span>Perfil</span>
+        </a>
       </nav>
     </header>
 
     <main id="mainContent" tabindex="-1">
-      <section id="authView" class="auth-layout">
+      <p class="loading-state" id="bootStatus" role="status">Carregando…</p>
+
+      <!-- ENTRAR / CRIAR CONTA -->
+      <section id="authView" class="auth-layout" hidden>
         <div class="hero-copy">
-          <div class="eyebrow"><span class="live-dot"></span> SUA VIDA. SUAS MISSÕES. SEU JOGO.</div>
-          <h1>DESAFIO <em>MASTER-PRIME</em></h1>
-          <p class="hero-year">2027 — A NOVA TEMPORADA COMEÇA AGORA</p>
-          <p class="hero-description">Transforme planos em missões, acompanhe sua evolução e conquiste o ano junto com seus amigos.</p>
-          <div class="hero-pixels" aria-hidden="true"><span>🏔️</span><span>🗡️</span><span>🏰</span><span>🌲</span></div>
+          <p class="eyebrow"><span class="live-dot" aria-hidden="true"></span>Sua vida. Suas missões. Seu jogo.</p>
+          <h1>Desafio <em>Master-Prime</em></h1>
+          <p class="hero-year">Temporada 2027</p>
+          <p class="hero-description">Transforme planos em missões, acompanhe sua evolução e dispute o ranking com seus amigos.</p>
         </div>
         <div class="auth-card pixel-panel">
-          <div class="auth-tabs">
-            <button class="auth-tab selected" data-auth="login">ENTRAR</button>
-            <button class="auth-tab" data-auth="register">CRIAR CONTA</button>
+          <div class="auth-tabs" role="tablist">
+            <button class="auth-tab" type="button" role="tab" data-auth="login" aria-selected="true">Entrar</button>
+            <button class="auth-tab" type="button" role="tab" data-auth="register" aria-selected="false">Criar conta</button>
           </div>
-          <form id="loginForm" class="auth-form">
-            <h2>CONTINUE SUA JORNADA</h2>
-            <label>Nome de jogador<input name="username" autocomplete="username" placeholder="Como devemos te chamar?" required></label>
-            <label>Senha<input name="password" type="password" autocomplete="current-password" placeholder="Sua senha" required minlength="4"></label>
-            <button class="button primary full" type="submit">▶ ENTRAR NO JOGO</button>
-            <p class="form-hint">Primeira vez aqui? <button type="button" class="text-button" data-auth="register">Crie seu personagem</button></p>
+          <form id="loginForm" class="auth-form" novalidate>
+            <h2>Continue sua jornada</h2>
+            <label>Nome de jogador<input name="username" autocomplete="username" required maxlength="20" autocapitalize="off"></label>
+            <label>Senha<input name="password" type="password" autocomplete="current-password" required maxlength="128"></label>
+            <button class="button primary full" type="submit">Entrar no jogo</button>
           </form>
-          <form id="registerForm" class="auth-form hidden">
-            <h2>CRIE SEU PERSONAGEM</h2>
-            <label>Nome de jogador<input name="username" autocomplete="username" placeholder="Ex.: Derik" required minlength="2"></label>
-            <label>Senha<input name="password" type="password" autocomplete="new-password" placeholder="Mínimo de 4 caracteres" required minlength="4"></label>
-            <label>Confirme sua senha<input name="confirm" type="password" autocomplete="new-password" placeholder="Repita sua senha" required minlength="4"></label>
-            <button class="button primary full" type="submit">✚ COMEÇAR A JORNADA</button>
-            <p class="form-hint">Já tem personagem? <button type="button" class="text-button" data-auth="login">Voltar ao login</button></p>
+          <form id="registerForm" class="auth-form" novalidate hidden>
+            <h2>Crie seu personagem</h2>
+            <label>Nome de jogador<input name="username" autocomplete="username" required minlength="2" maxlength="20" placeholder="Ex.: Derik" aria-describedby="usernameHelp"></label>
+            <p class="field-help" id="usernameHelp">De 2 a 20 caracteres. Aparece no ranking para todos.</p>
+            <label>Senha<input name="password" type="password" autocomplete="new-password" required minlength="8" maxlength="128" aria-describedby="passwordHelp"></label>
+            <p class="field-help" id="passwordHelp">Mínimo de 8 caracteres.</p>
+            <label>Confirme a senha<input name="confirm" type="password" autocomplete="new-password" required minlength="8" maxlength="128"></label>
+            <label class="hp-field" aria-hidden="true">Site<input name="website" tabindex="-1" autocomplete="off"></label>
+            <button class="button primary full" type="submit">Começar a jornada</button>
           </form>
-          <p class="auth-note">DEMO LOCAL · SEUS DADOS FICAM NESTE NAVEGADOR</p>
+          <p class="auth-note">Suas missões ficam guardadas no servidor, com a senha protegida. Peso, altura e IMC nunca aparecem para outros jogadores.</p>
         </div>
       </section>
 
-      <section id="homeView" class="view hidden">
-        <div class="welcome-banner pixel-panel">
-          <div class="welcome-copy"><span class="eyebrow">PAINEL DO JOGADOR</span><h1>OLÁ, <span id="welcomeName">AVENTUREIRO</span>!</h1><p>O ano não vai se vencer sozinho. Qual será sua próxima conquista?</p><span class="hero-world-tag">SUA JORNADA, SEU MUNDO</span></div>
-          <div class="hero-character-scene">
-            <div class="scene-pixel-sky" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-            <div class="scene-horizon" aria-hidden="true"></div>
-            <span class="scene-ruin scene-ruin-left" aria-hidden="true"></span><span class="scene-ruin scene-ruin-right" aria-hidden="true"></span>
-            <div class="scene-ground" aria-hidden="true"></div>
-            <div class="hero-platform" aria-hidden="true"></div>
-            <div class="pixel-avatar hero-avatar avatar-rank-starter" id="homeAvatar" aria-label="Seu personagem de corpo inteiro"></div>
-            <div class="hero-avatar-hud"><span id="homeLevel">NÍVEL 1</span><small id="homeEvolution" class="avatar-evolution">INICIANTE</small><button class="small-button character-edit-button" id="editCharacterBtn" type="button">✎ PERSONALIZAR</button></div>
+      <!-- INÍCIO -->
+      <section id="homeView" class="view" hidden aria-labelledby="welcomeTitle">
+        <div class="import-banner pixel-panel" id="importBanner" hidden>
+          <p><b>Missões antigas encontradas.</b> <span id="importText"></span></p>
+          <div class="button-row">
+            <button class="button secondary" type="button" id="importDiscard">Descartar</button>
+            <button class="button primary" type="button" id="importConfirm">Importar para minha conta</button>
           </div>
         </div>
-        <div class="section-heading"><div><span class="eyebrow">MAPA DA JORNADA</span><h2>SUAS 9 CLASSES</h2></div><button class="button primary" id="addGoalTop">＋ NOVA MISSÃO</button></div>
-        <div class="class-grid" id="classGrid"></div>
-        <div class="home-bottom-grid">
-          <article class="pixel-panel total-card"><span class="eyebrow">PROGRESSO GERAL</span><div class="total-number"><strong id="homeDone">0</strong><span>/ <b id="homeTotal">27</b> MISSÕES</span></div><div class="progress-track"><i id="homeBar"></i></div><div class="split-stats"><span><b id="homePercent">0%</b><small>CONCLUÍDO</small></span><span><b id="homeXp">0 XP</b><small>EXPERIÊNCIA</small></span><span><b id="daysLeft">365</b><small>DIAS RESTANTES</small></span></div></article>
-          <article class="pixel-panel quote-card"><span class="trophy">🏆</span><h3>UMA MISSÃO DE CADA VEZ</h3><p>Consistência vence intensidade quando o objetivo é chegar até o fim.</p><button class="button secondary" data-nav="progress">VER MINHA EVOLUÇÃO →</button></article>
+
+        <div class="hero-panel pixel-panel">
+          <div class="hero-scene" aria-hidden="true">
+            <div class="scene-stars"><i></i><i></i><i></i><i></i></div>
+            <div class="scene-floor"></div>
+          </div>
+          <div class="hero-avatar avatar-frame" id="homeAvatar"></div>
+          <div class="hero-info">
+            <p class="eyebrow">Painel do jogador</p>
+            <h1 id="welcomeTitle">Olá, <span id="welcomeName">aventureiro</span>!</h1>
+            <p class="hero-rank"><span class="level-badge" id="homeLevel">Nível 1</span> <span id="homeTitle">Iniciante</span></p>
+            <div class="xp-meter">
+              <div class="progress-track"><i id="homeXpBar"></i></div>
+              <small id="homeXpLabel">0 / 100 XP para o próximo nível</small>
+            </div>
+            <dl class="hero-stats">
+              <div><dt>Missões</dt><dd><b id="homeDone">0</b>/<span id="homeTotal">27</span></dd></div>
+              <div><dt>Progresso</dt><dd id="homePercent">0%</dd></div>
+              <div><dt>No ranking</dt><dd id="homePosition">–</dd></div>
+              <div><dt>Dias restantes</dt><dd id="daysLeft">365</dd></div>
+            </dl>
+            <div class="button-row">
+              <button class="button primary" type="button" data-action="new-goal">+ Nova missão</button>
+              <button class="button secondary" type="button" data-action="edit-character">Personalizar</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="home-grid">
+          <section aria-labelledby="classesTitle">
+            <div class="section-heading">
+              <div><p class="eyebrow">Mapa da jornada</p><h2 id="classesTitle">Suas 9 classes</h2></div>
+            </div>
+            <div class="class-grid" id="classGrid"></div>
+          </section>
+          <aside class="ranking-card pixel-panel" aria-labelledby="miniRankingTitle">
+            <p class="eyebrow">Temporada 2027</p>
+            <h2 id="miniRankingTitle">Ranking</h2>
+            <ol class="mini-ranking" id="miniRanking"></ol>
+            <a class="button secondary full" href="#ranking">Ver ranking completo</a>
+          </aside>
         </div>
       </section>
 
-      <section id="progressView" class="view hidden">
-        <div class="section-heading"><div><span class="eyebrow">SEU PERFIL DE JOGADOR</span><h1>MEU PROGRESSO</h1><p class="muted">Cada passo conta. Registre avanços e acompanhe sua evolução.</p></div><button class="button primary" id="addGoalProgress">＋ NOVA MISSÃO</button></div>
-        <div class="profile-overview pixel-panel">
-          <div class="profile-avatar" id="profileAvatar" aria-label="Seu personagem">🙂</div>
-          <div class="profile-main"><h2 id="profileName">Aventureiro</h2><span class="level-pill" id="profileLevel">NÍVEL 1</span><div class="progress-track xp-track"><i id="xpBar"></i></div><small id="xpLabel">0 / 100 XP para o próximo nível</small></div>
-          <div class="profile-score"><b id="profileXp">0</b><small>XP TOTAL</small></div>
+      <!-- MISSÕES -->
+      <section id="goalsView" class="view" hidden aria-labelledby="goalsTitle">
+        <div class="section-heading">
+          <div><p class="eyebrow">Diário de missões</p><h1 id="goalsTitle">Minhas missões</h1></div>
+          <button class="button primary" type="button" data-action="new-goal">+ Nova missão</button>
         </div>
-        <div class="character-progress-note pixel-panel"><span class="eyebrow">EVOLUÇÃO VISUAL</span><p id="characterProgressNote">Seu personagem evolui com as missões que você conclui. A aparência não é baseada em indicadores de saúde.</p><button class="button secondary" id="editCharacterProfile" type="button">✎ PERSONALIZAR PERSONAGEM</button></div>
-        <div class="progress-summary" id="progressSummary"></div>
-        <div class="section-heading compact"><div><span class="eyebrow">SEU DIÁRIO DE MISSÕES</span><h2>MISSÕES ATIVAS</h2></div><div class="filter-wrap"><select id="goalFilter" aria-label="Filtrar missões"><option value="all">Todas as classes</option></select><select id="statusFilter" aria-label="Filtrar status"><option value="all">Todos os status</option><option value="active">Em andamento</option><option value="done">Concluídas</option></select></div></div>
+        <div class="summary-tiles" id="goalSummary"></div>
+        <div class="filter-bar">
+          <label>Classe<select id="goalFilter"></select></label>
+          <label>Situação<select id="statusFilter">
+            <option value="all">Todas</option>
+            <option value="active">Em andamento</option>
+            <option value="done">Concluídas</option>
+          </select></label>
+        </div>
         <div id="goalList" class="goal-list"></div>
       </section>
 
-      <section id="groupView" class="view hidden">
-        <div class="section-heading"><div><span class="eyebrow">PARTY / EQUIPE</span><h1>JORNADA EM GRUPO</h1><p class="muted">Compare a evolução local dos personagens cadastrados neste dispositivo.</p></div></div>
-        <div id="groupList" class="group-list"></div>
-        <article class="pixel-panel group-note"><b>⚠ MODO DEMONSTRAÇÃO</b><p>Esta versão guarda os dados apenas neste navegador. Para um grupo real, com contas em celulares diferentes, será necessário conectar um backend com autenticação e banco de dados.</p></article>
+      <!-- RANKING -->
+      <section id="rankingView" class="view" hidden aria-labelledby="rankingTitle">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Temporada 2027</p>
+            <h1 id="rankingTitle">Ranking</h1>
+            <p class="section-lead">Placar de todos os jogadores. Toque em alguém para ver o progresso por classe e as missões das áreas que ele liberou.</p>
+          </div>
+        </div>
+        <ol class="ranking-list" id="rankingList"></ol>
+      </section>
+
+      <!-- PERFIL -->
+      <section id="profileView" class="view" hidden aria-labelledby="profileTitle">
+        <div class="section-heading">
+          <div><p class="eyebrow">Seu jogador</p><h1 id="profileTitle">Perfil</h1></div>
+        </div>
+        <div class="profile-grid">
+          <article class="profile-card pixel-panel">
+            <div class="avatar-frame profile-avatar" id="profileAvatar"></div>
+            <div class="profile-main">
+              <h2 id="profileName">Aventureiro</h2>
+              <p class="hero-rank"><span class="level-badge" id="profileLevel">Nível 1</span> <span id="profileRankTitle">Iniciante</span></p>
+              <div class="xp-meter">
+                <div class="progress-track"><i id="profileXpBar"></i></div>
+                <small id="profileXpLabel">0 / 100 XP para o próximo nível</small>
+              </div>
+              <button class="button secondary" type="button" data-action="edit-character">Personalizar personagem</button>
+            </div>
+          </article>
+
+          <article class="panel-section pixel-panel" aria-labelledby="rewardsTitle">
+            <h2 id="rewardsTitle">Conquistas</h2>
+            <ul class="reward-list" id="rewardList"></ul>
+          </article>
+
+          <article class="panel-section pixel-panel" aria-labelledby="areasTitle">
+            <h2 id="areasTitle">Áreas visíveis no ranking</h2>
+            <p class="section-lead">Seu placar (nível, XP e % por classe) é sempre público. Aqui você escolhe em quais áreas os outros jogadores também veem o título e o progresso das suas missões. Observações e comentários nunca aparecem.</p>
+            <fieldset class="area-toggles" id="areaToggles"><legend class="visually-hidden">Áreas públicas</legend></fieldset>
+          </article>
+
+          <article class="panel-section pixel-panel" aria-labelledby="passwordTitle">
+            <h2 id="passwordTitle">Trocar senha</h2>
+            <form id="passwordForm" class="stack-form" novalidate>
+              <input name="username" autocomplete="username" hidden>
+              <label>Senha atual<input name="current" type="password" autocomplete="current-password" required></label>
+              <label>Nova senha<input name="next" type="password" autocomplete="new-password" required minlength="8" maxlength="128"></label>
+              <label>Repita a nova senha<input name="confirm" type="password" autocomplete="new-password" required minlength="8" maxlength="128"></label>
+              <button class="button secondary" type="submit">Salvar nova senha</button>
+            </form>
+          </article>
+
+          <article class="panel-section pixel-panel account-actions">
+            <button class="button secondary" type="button" id="logoutBtn">Sair da conta</button>
+            <details class="danger-zone">
+              <summary>Excluir minha conta</summary>
+              <form id="deleteAccountForm" class="stack-form" novalidate>
+                <p>Isso apaga seu jogador, suas missões e seu histórico do servidor. Não dá para desfazer.</p>
+                <label>Confirme com sua senha<input name="password" type="password" autocomplete="current-password" required></label>
+                <button class="button danger" type="submit">Excluir definitivamente</button>
+              </form>
+            </details>
+          </article>
+        </div>
       </section>
     </main>
-    <footer class="footer"><span>MASTER-PRIME © 2027</span><span>PLANEJE · CONQUISTE · EVOLUA</span></footer>
+
+    <footer class="footer"><span>Master-Prime © 2027</span><span>Planeje · Conquiste · Evolua</span></footer>
   </div>
 
+  <!-- ESTÚDIO DO PERSONAGEM -->
   <dialog class="modal-backdrop" id="characterModal" aria-labelledby="characterTitle">
-    <div class="modal pixel-panel character-creator-modal">
-      <div class="modal-head"><div><span class="eyebrow">ESTÚDIO DO AVENTUREIRO</span><h2 id="characterTitle">CRIE SEU PERSONAGEM</h2></div><button class="close-button" data-close="characterModal" aria-label="Fechar">×</button></div>
+    <div class="modal pixel-panel character-modal">
+      <div class="modal-head">
+        <div><p class="eyebrow">Estúdio do aventureiro</p><h2 id="characterTitle">Seu personagem</h2></div>
+        <button class="close-button" type="button" data-close="characterModal" aria-label="Fechar">×</button>
+      </div>
       <form id="characterForm" class="character-creator">
         <aside class="character-preview-panel">
-          <div class="character-preview-stage" id="characterPreview" aria-live="polite"></div>
-          <div class="character-preview-caption"><span class="eyebrow">PRÉVIA UNIVERSAL LPC</span><b id="characterPreviewEvolution">NÍVEL 1 · INICIANTE</b></div>
-          <p>Monte o visual em camadas e veja cada escolha aplicada ao sprite imediatamente.</p>
+          <div class="character-preview-stage avatar-frame" id="characterPreview" aria-live="polite"></div>
+          <p class="character-preview-caption" id="characterPreviewEvolution">Nível 1 · Iniciante</p>
         </aside>
         <div class="character-controls">
-          <p class="character-form-note">Os itens e as imagens abaixo vêm do catálogo Universal LPC local. Selecione peças de várias categorias e combine-as no mesmo personagem.</p>
-          <section class="lpc-local-editor">
-            <label>Tipo corporal LPC
-              <select id="lpcBodyType" name="lpcBodyType" autofocus>
-                <option value="male">Adulto masculino</option>
-                <option value="female">Adulto feminino</option>
-                <option value="teen">Adolescente</option>
-                <option value="child">Criança</option>
-                <option value="muscular">Musculoso</option>
-                <option value="pregnant">Grávida</option>
-              </select>
-            </label>
-            <label>Buscar componente
-              <input id="lpcCatalogSearch" type="search" placeholder="Ex.: cabelo, espada, armadura, asas">
-            </label>
-            <button id="lpcResetCharacter" class="button secondary lpc-reset-character" type="button">↺ PERSONAGEM PADRÃO · SEM ROUPAS</button>
-            <button id="lpcPreviewCurrentCharacter" class="button secondary lpc-preview-current" type="button" disabled>VOLTAR AO MEU PERSONAGEM</button>
-            <p id="lpcUnlockProgress" class="lpc-unlock-progress" role="status" aria-live="polite"></p>
-            <p id="lpcCatalogStatus" class="lpc-catalog-status" role="status">Carregando catálogo local do Universal LPC…</p>
-            <p class="lpc-license-note">Consulte os <a href="lpc-generator/CREDITS.csv">créditos e as licenças dos artistas (CSV)</a>.</p>
-            <div id="lpcCatalogCategories" class="lpc-catalog-categories"></div>
-            <input type="hidden" name="lpcSelections" value="">
-            <input type="hidden" name="presentation" value="masculine">
-            <input type="hidden" name="physique" value="average">
-          </section>
-          <section class="character-health-panel" aria-labelledby="bodyStatsTitle">
-            <span class="eyebrow" id="bodyStatsTitle">INDICADOR CORPORAL · OPCIONAL</span>
-            <p>Informe seus dados se quiser ver o IMC. Ele é apenas um indicador de triagem e não determina sua aparência nem substitui avaliação profissional.</p>
-            <div class="character-health-grid">
-              <label>Peso (kg)<input name="weightKg" type="number" min="0.1" max="400" step="0.1" inputmode="decimal" placeholder="Ex.: 70"></label>
-              <label>Altura (cm)<input name="heightCm" type="number" min="1" max="250" step="0.1" inputmode="decimal" placeholder="Ex.: 170"></label>
-              <label class="age-consent">Faixa etária<select name="ageGroup"><option value="private">Prefiro não informar</option><option value="adult">20 anos ou mais</option><option value="under20">Menos de 20 anos</option></select></label>
-              <output id="bmiPreview" class="bmi-preview" aria-live="polite">IMC não calculado</output>
+          <section class="lpc-local-editor" aria-label="Componentes do personagem">
+            <div class="field-row">
+              <label>Tipo corporal
+                <select id="lpcBodyType" name="lpcBodyType">
+                  <option value="male">Adulto masculino</option>
+                  <option value="female">Adulto feminino</option>
+                  <option value="teen">Adolescente</option>
+                  <option value="child">Criança</option>
+                  <option value="muscular">Musculoso</option>
+                  <option value="pregnant">Grávida</option>
+                </select>
+              </label>
+              <label>Buscar peça
+                <input id="lpcCatalogSearch" type="search" placeholder="Ex.: cabelo, espada, asas">
+              </label>
             </div>
-            <small>Não calculamos IMC adulto para menores de 20 anos. O IMC não altera automaticamente a silhueta do avatar; escolha a representação visual que preferir.</small>
+            <div class="button-row">
+              <button id="lpcResetCharacter" class="button secondary" type="button">↺ Personagem padrão</button>
+              <button id="lpcPreviewCurrentCharacter" class="button secondary" type="button" disabled>Voltar ao meu personagem</button>
+            </div>
+            <p id="lpcUnlockProgress" class="lpc-unlock-progress" role="status" aria-live="polite"></p>
+            <p id="lpcCatalogStatus" class="lpc-catalog-status" role="status">Carregando catálogo de peças…</p>
+            <div id="lpcCatalogCategories" class="lpc-catalog-categories"></div>
+            <p class="lpc-license-note">Arte do projeto Universal LPC. Veja os <a href="lpc-generator/CREDITS.csv">créditos e licenças dos artistas</a>.</p>
+            <input type="hidden" name="lpcSelections" value="">
           </section>
-          <div class="modal-actions"><button type="button" class="button secondary" data-close="characterModal">CANCELAR</button><button class="button primary" type="submit">SALVAR PERSONAGEM</button></div>
+          <details class="character-health-panel">
+            <summary>Indicador corporal (opcional e privado)</summary>
+            <p>Se quiser, informe peso e altura para ver o IMC. Só você vê esses dados; eles não mudam a aparência do personagem e não substituem avaliação profissional.</p>
+            <div class="field-row">
+              <label>Peso (kg)<input name="weightKg" type="text" inputmode="decimal" placeholder="Ex.: 70"></label>
+              <label>Altura (cm)<input name="heightCm" type="text" inputmode="decimal" placeholder="Ex.: 170"></label>
+            </div>
+            <label>Faixa etária<select name="ageGroup">
+              <option value="private">Prefiro não informar</option>
+              <option value="adult">20 anos ou mais</option>
+              <option value="under20">Menos de 20 anos</option>
+            </select></label>
+            <output id="bmiPreview" class="bmi-preview" aria-live="polite">IMC não calculado</output>
+          </details>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="button secondary" data-close="characterModal">Cancelar</button>
+          <button class="button primary" type="submit">Salvar personagem</button>
         </div>
       </form>
     </div>
     <div class="toast" role="status"></div>
   </dialog>
 
-  <dialog class="modal-backdrop" id="goalModal" aria-labelledby="modalTitle">
+  <!-- NOVA / EDITAR MISSÃO -->
+  <dialog class="modal-backdrop" id="goalModal" aria-labelledby="goalModalTitle">
     <div class="modal pixel-panel goal-modal">
-      <div class="modal-head"><div><span class="eyebrow">CONSTRUTOR DE MISSÕES</span><h2 id="modalTitle">NOVA MISSÃO</h2></div><button class="close-button" data-close="goalModal" aria-label="Fechar">×</button></div>
-      <form id="goalForm">
+      <div class="modal-head">
+        <div><p class="eyebrow">Construtor de missões</p><h2 id="goalModalTitle">Nova missão</h2></div>
+        <button class="close-button" type="button" data-close="goalModal" aria-label="Fechar">×</button>
+      </div>
+      <form id="goalForm" novalidate>
         <input type="hidden" name="id">
         <div class="form-grid">
-          <label class="wide">Nome da missão<input name="title" required maxlength="90" autofocus placeholder="Ex.: Ler 12 livros durante o ano"></label>
+          <label class="wide">Nome da missão<input name="title" required maxlength="90" placeholder="Ex.: Ler 12 livros durante o ano"></label>
           <label>Classe<select name="category" id="goalCategory" required></select></label>
           <label>Tipo de meta<select name="type" id="goalType" required></select></label>
-          <div id="dynamicFields" class="dynamic-fields wide"></div>
+          <p class="field-help wide" id="goalTypeHint"></p>
+          <div id="dynamicFields" class="form-grid wide"></div>
           <label>Data limite<input type="date" name="deadline" min="2027-01-01" max="2027-12-31"></label>
-          <label>Prioridade<select name="priority"><option value="normal">Normal</option><option value="high">Alta</option><option value="low">Baixa</option></select></label>
-          <label class="wide">Por que essa missão importa? <textarea name="notes" rows="2" placeholder="Motivação, contexto ou como pretende cumprir..."></textarea></label>
+          <label>Prioridade<select name="priority">
+            <option value="normal">Normal</option>
+            <option value="high">Alta</option>
+            <option value="low">Baixa</option>
+          </select></label>
+          <label class="wide">Por que essa missão importa? <span class="optional">(opcional, só você vê)</span><textarea name="notes" rows="2" maxlength="500" placeholder="Motivação, contexto ou como pretende cumprir"></textarea></label>
         </div>
-        <div class="modal-actions"><button type="button" class="button secondary" data-close="goalModal">CANCELAR</button><button class="button primary" type="submit">✓ SALVAR MISSÃO</button></div>
+        <div class="modal-actions">
+          <button type="button" class="button secondary" data-close="goalModal">Cancelar</button>
+          <button class="button primary" type="submit">Salvar missão</button>
+        </div>
       </form>
     </div>
     <div class="toast" role="status"></div>
   </dialog>
 
+  <!-- ATUALIZAR PROGRESSO -->
   <dialog class="modal-backdrop" id="updateModal" aria-labelledby="updateTitle">
     <div class="modal pixel-panel small-modal">
-      <div class="modal-head"><div><span class="eyebrow">REGISTRO DE EVOLUÇÃO</span><h2 id="updateTitle">ATUALIZAR MISSÃO</h2></div><button class="close-button" data-close="updateModal" aria-label="Fechar">×</button></div>
-      <form id="updateForm"><input type="hidden" name="id"><div id="updateFields"></div><label>Comentário (opcional)<textarea name="comment" rows="2" placeholder="O que avançou desde a última atualização?"></textarea></label><div class="modal-actions"><button type="button" class="button secondary" data-close="updateModal">CANCELAR</button><button class="button primary" type="submit">SALVAR PROGRESSO</button></div></form>
+      <div class="modal-head">
+        <div><p class="eyebrow">Registro de evolução</p><h2 id="updateTitle">Atualizar missão</h2></div>
+        <button class="close-button" type="button" data-close="updateModal" aria-label="Fechar">×</button>
+      </div>
+      <form id="updateForm" novalidate>
+        <input type="hidden" name="id">
+        <div id="updateFields"></div>
+        <label>Comentário <span class="optional">(opcional, só você vê)</span><textarea name="comment" rows="2" maxlength="280" placeholder="O que avançou desde a última atualização?"></textarea></label>
+        <div class="modal-actions">
+          <button type="button" class="button secondary" data-close="updateModal">Cancelar</button>
+          <button class="button primary" type="submit">Salvar progresso</button>
+        </div>
+      </form>
+    </div>
+    <div class="toast" role="status"></div>
+  </dialog>
+
+  <!-- JOGADOR DO RANKING -->
+  <dialog class="modal-backdrop" id="playerModal" aria-labelledby="playerTitle">
+    <div class="modal pixel-panel">
+      <div class="modal-head">
+        <div><p class="eyebrow" id="playerEyebrow">Jogador</p><h2 id="playerTitle">Jogador</h2></div>
+        <button class="close-button" type="button" data-close="playerModal" aria-label="Fechar">×</button>
+      </div>
+      <div id="playerBody" class="player-body"></div>
     </div>
     <div class="toast" role="status"></div>
   </dialog>

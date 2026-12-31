@@ -8,3 +8,4 @@ lpc-generator
 node_modules
 qa-*
 *.bat
+.dev

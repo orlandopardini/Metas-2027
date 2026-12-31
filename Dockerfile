@@ -28,9 +28,10 @@ FROM nginx:1.30-alpine
 LABEL br.com.orlandotron.app="metas"
 RUN rm -rf /usr/share/nginx/html/*
 COPY deploy/nginx.conf /etc/nginx/conf.d/default.conf
+COPY deploy/seguranca.conf /etc/nginx/snippets/seguranca.conf
 # Camada grande (catálogo e créditos) antes da pequena (app), para reaproveitar o cache.
 COPY --from=lpc /out /usr/share/nginx/html/lpc-generator
-# Mesma lista de arquivos publicada por .github/workflows/pages.yml.
+COPY fonts/ /usr/share/nginx/html/fonts/
 COPY index.html tokens.css styles.css character.css \
-     app.js app-core.mjs lpc-asset-store.js lpc-universal.js avatar-renderer.js \
+     app.js app-core.mjs api-client.mjs lpc-asset-store.js lpc-universal.js avatar-renderer.js \
      /usr/share/nginx/html/

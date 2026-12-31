@@ -1,119 +1,120 @@
+/* Fontes hospedadas no próprio site (licença OFL em fonts/). */
+@font-face {
+  font-family: "Pixelify Sans";
+  src: url("fonts/pixelify-sans-latin.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Roboto Condensed";
+  src: url("fonts/roboto-condensed-latin.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
 :root {
   color-scheme: dark;
 
+  /* Cores */
   --color-primary: #65e34c;
   --color-primary-hover: #8af56a;
+  --color-primary-border: #b8ff9d;
+  --color-on-primary: #102213;
   --color-secondary: #24395f;
+  --color-secondary-hover: #2e4a78;
   --color-accent: #ffd447;
+  --color-accent-dark: #4a3b16;
   --color-background: #09152c;
   --color-surface: #111e3a;
   --color-surface-elevated: #172747;
+  --color-surface-sunken: #0b1630;
   --color-text-primary: #f5f7ff;
-  --color-text-secondary: #c4d2e9;
-  --color-text-muted: #a8b7d4;
+  --color-text-secondary: #c9d6ec;
+  --color-text-muted: #a3b4d2;
   --color-border: #425b85;
   --color-border-strong: #637ba8;
   --color-success: #65e34c;
-  --color-warning: #ffd447;
   --color-danger: #ff6d78;
-  --color-info: #51d7ff;
-  --color-on-primary: #102213;
-  --color-primary-border: #b8ff9d;
   --color-danger-surface: #a43248;
   --color-danger-border: #ff9aa5;
+  --color-info: #51d7ff;
   --color-control: #08142c;
-  --color-parchment: #dce5ed;
-  --color-parchment-end: #b9c8d7;
-  --color-parchment-text: #1a2940;
-  --color-parchment-muted: #394e67;
-  --color-parchment-border: #62768c;
-  --color-parchment-input: #f0f4f8;
-  --color-parchment-inset: #c4d0dc;
   --color-scrim: rgb(2 7 18 / 82%);
   --color-focus: var(--color-accent);
   --color-shadow: #050a16;
-  --color-season-shadow: #743c0a;
-  --color-nav-selected: #fff0a1;
-  --background-navigation: linear-gradient(180deg, #243c5b, #172a45);
-  --background-navigation-active: linear-gradient(180deg, #66552b, #3d3829);
+  --color-gold: #ffd447;
+  --color-silver: #d5def0;
+  --color-bronze: #e0995a;
+  --color-parchment: #dce5ed;
+  --color-parchment-end: #b9c8d7;
+  --color-parchment-text: #1a2940;
+  --color-parchment-muted: #3b5068;
+  --color-parchment-border: #62768c;
+  --color-parchment-input: #f4f7fa;
+  --color-parchment-inset: #c4d0dc;
+
   --background-topbar: linear-gradient(180deg, #16273e, #0a1728);
   --background-panel: linear-gradient(145deg, #1b3050, #091429);
-  --background-card: linear-gradient(145deg, #203b63, #111f3b 68%, #0c1931);
+  --background-card: linear-gradient(140deg, #1a2d50, #101d37);
+  --background-nav: linear-gradient(180deg, #243c5b, #172a45);
+  --background-nav-active: linear-gradient(180deg, #66552b, #3d3829);
   --background-progress: linear-gradient(90deg, var(--color-info), var(--color-success));
 
-  --bg: var(--color-background);
-  --panel: var(--color-surface);
-  --panel2: var(--color-surface-elevated);
-  --line: var(--color-border-strong);
-  --cyan: var(--color-info);
-  --yellow: var(--color-accent);
-  --green: var(--color-success);
-  --text: var(--color-text-primary);
-  --muted: var(--color-text-muted);
-  --red: var(--color-danger);
-  --shadow: var(--color-shadow);
+  /* Tipografia: os componentes só usam estes tamanhos. */
+  --font-display: "Pixelify Sans", "Roboto Condensed", system-ui, sans-serif;
+  --font-body: "Roboto Condensed", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --text-xs: 0.8125rem;   /* 13px: legendas e rótulos em caixa-alta */
+  --text-sm: 0.875rem;    /* 14px: texto secundário, botões */
+  --text-base: 1rem;      /* 16px: texto corrido */
+  --text-lg: 1.125rem;    /* 18px: títulos de cartão */
+  --text-xl: 1.375rem;    /* 22px: títulos de seção, números */
+  --text-2xl: clamp(1.5rem, 1.2rem + 1.2vw, 1.875rem);   /* 24–30px: título de página */
+  --text-3xl: clamp(2rem, 1.3rem + 2.8vw, 3.25rem);      /* 32–52px: chamada principal */
+  --leading-tight: 1.15;
+  --leading-snug: 1.35;
+  --leading-body: 1.55;
+  --tracking-caps: 0.07em;
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-bold: 700;
+  --weight-heavy: 800;
+  /* A Pixelify Sans só é legível no peso 400: acima disso, 2, 5 e 9 viram 8. */
+  --weight-display: 400;
 
-  --font-family-body: "Roboto Condensed", Arial, sans-serif;
-  --font-family-display: "Press Start 2P", monospace;
-  --font-weight-regular: 400;
-  --font-weight-bold: 700;
-  --font-weight-heavy: 800;
-  --font-size-display: clamp(1.375rem, 4vw, 3rem);
-  --font-size-h1: clamp(0.9375rem, 2vw, 1.4375rem);
-  --font-size-h2: clamp(0.9375rem, 1.8vw, 1.25rem);
-  --font-size-h3: 1.0625rem;
-  --font-size-h4: 1rem;
-  --font-size-body-large: 1.3125rem;
-  --font-size-body: 1.0625rem;
-  --font-size-body-small: 0.8125rem;
-  --font-size-caption: 0.75rem;
-  --font-size-overline: 0.625rem;
-  --font-size-label: 0.875rem;
-  --line-height-tight: 1.4;
-  --line-height-body: 1.5;
-  --line-height-display: 1.8;
-  --letter-spacing-display: 0.025rem;
-  --letter-spacing-control: 0.04em;
-
+  /* Espaços */
   --space-1: 0.25rem;
   --space-2: 0.5rem;
   --space-3: 0.75rem;
   --space-4: 1rem;
+  --space-5: 1.25rem;
   --space-6: 1.5rem;
   --space-8: 2rem;
   --space-10: 2.5rem;
   --space-12: 3rem;
   --space-16: 4rem;
-  --space-20: 5rem;
 
-  --radius-pixel: 0;
-  --radius-sm: 0.125rem;
-  --radius-md: 0.25rem;
-  --shadow-pressed: 1px 1px 0 var(--shadow);
-  --shadow-compact: 2px 2px 0 var(--shadow);
-  --shadow-pixel: 4px 4px 0 var(--shadow);
-  --shadow-panel: 6px 6px 0 var(--shadow);
-  --shadow-control: inset 2px 2px 0 var(--shadow);
+  /* Formas e movimento */
+  --shadow-pressed: 1px 1px 0 var(--color-shadow);
+  --shadow-compact: 2px 2px 0 var(--color-shadow);
+  --shadow-pixel: 4px 4px 0 var(--color-shadow);
+  --shadow-panel: 6px 6px 0 var(--color-shadow);
+  --shadow-control: inset 2px 2px 0 var(--color-shadow);
   --transition-fast: 120ms ease;
   --transition-standard: 250ms ease;
 
-  --container-width: 73.75rem;
-  --dialog-width: 47.5rem;
+  /* Medidas */
+  --container-width: 74rem;
+  --dialog-width: 48rem;
   --dialog-width-small: 32rem;
-  --dialog-width-wide: 70rem;
-  --input-height: 2.75rem;
-  --button-height: 2.75rem;
-  --button-height-small: 2.25rem;
-  --icon-size-sm: 1rem;
-  --icon-size-md: 1.5rem;
-  --icon-size-lg: 2rem;
-  /* Espelham as media queries CSS; var() não é avaliada em @media. */
-  --breakpoint-phone: 30rem;
-  --breakpoint-tablet: 37.5rem;
-  --breakpoint-editor: 47.5rem;
-  --breakpoint-desktop: 53.125rem;
-  --z-navigation: 5;
-  --z-topbar: 10;
+  --dialog-width-wide: 72rem;
+  --control-height: 2.75rem;
+  --control-height-small: 2.25rem;
+  --tabbar-height: 4rem;
+
+  /* Camadas */
+  --z-navigation: 20;
   --z-toast: 50;
   --z-skip-link: 60;
 }
+/* Pontos de quebra (var() não funciona em @media):
+   celular ≤ 40rem (640px) · tablet ≤ 56.25rem (900px). */
