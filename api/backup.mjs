@@ -16,7 +16,9 @@ const db = new DatabaseSync(dbPath, { readOnly: true });
 await backup(db, target);
 db.close();
 
-const check = new DatabaseSync(target, { readOnly: true });
+// A cópia herda o modo WAL; voltar ao modo padrão deixa o backup num arquivo só, sem -wal/-shm.
+const check = new DatabaseSync(target);
+check.exec("PRAGMA journal_mode = DELETE");
 const { integrity_check: integrity } = check.prepare("PRAGMA integrity_check").get();
 const users = check.prepare("SELECT COUNT(*) AS n FROM users").get().n;
 const goals = check.prepare("SELECT COUNT(*) AS n FROM goals").get().n;
@@ -29,6 +31,6 @@ if (integrity !== "ok") {
 const limit = Date.now() - keepDays * 86_400_000;
 for (const name of readdirSync(dir)) {
   const path = join(dir, name);
-  if (/^metas-\d{4}-\d{2}-\d{2}\.db$/.test(name) && statSync(path).mtimeMs < limit) unlinkSync(path);
+  if (/^metas-\d{4}-\d{2}-\d{2}\.db(-wal|-shm)?$/.test(name) && statSync(path).mtimeMs < limit) unlinkSync(path);
 }
 console.log(`${new Date().toISOString()} backup ok: ${target} (${users} jogadores, ${goals} missões)`);
