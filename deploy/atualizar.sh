@@ -18,7 +18,8 @@ main() {
   # A pasta do banco precisa existir antes: se o Docker a criar, ela fica do root
   # e a API (usuário 1000) não consegue gravar.
   dados=$(sed -n 's/^METAS_DADOS=//p' .env 2>/dev/null | tail -1)
-  [ -n "$dados" ] && mkdir -p "$dados"
+  # Também a fecha para outros usuários do servidor (o banco tem os hashes das senhas).
+  [ -n "$dados" ] && mkdir -p "$dados" && chmod 700 "$dados"
   docker compose up -d --build --remove-orphans
   docker image prune -f --filter label=br.com.orlandotron.app=metas >/dev/null
   echo "$alvo" > .ultimo-deploy
