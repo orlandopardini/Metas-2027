@@ -23,3 +23,6 @@ npm-debug.log*
 Thumbs.db
 .vscode/
 .idea/
+
+# Servidor: marca do último deploy feito por deploy/atualizar.sh
+.ultimo-deploy

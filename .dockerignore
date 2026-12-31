@@ -1,0 +1,10 @@
+.git
+.github
+.env
+.env.*
+.ultimo-deploy
+*.log
+lpc-generator
+node_modules
+qa-*
+*.bat

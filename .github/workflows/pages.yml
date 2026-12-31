@@ -14,10 +14,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  # Commit fixo do Universal LPC usado para gerar lpc-generator/dist.
-  # Para atualizar o catálogo de personagens, troque este SHA e publique de novo.
   LPC_REPOSITORY: LiberatedPixelCup/Universal-LPC-Spritesheet-Character-Generator
-  LPC_REF: 3afd902e64b7d4a6adba1e418459ac1857f8c6b6
 
 jobs:
   build:
@@ -27,6 +24,11 @@ jobs:
         uses: actions/checkout@v6
         with:
           persist-credentials: false
+
+      # Commit fixo do Universal LPC, o mesmo usado pelo Dockerfile do servidor.
+      # Para atualizar o catálogo de personagens, troque o SHA em deploy/lpc-ref.txt.
+      - name: Ler o commit do Universal LPC
+        run: echo "LPC_REF=$(tr -d '[:space:]' < deploy/lpc-ref.txt)" >> "$GITHUB_ENV"
 
       - name: Baixar o Universal LPC
         uses: actions/checkout@v6
@@ -49,6 +51,7 @@ jobs:
           npm ci --ignore-scripts --no-audit --no-fund
           npm run build
 
+      # Mesma lista de arquivos copiada pelo Dockerfile do servidor.
       - name: Montar o site
         run: |
           mkdir -p _site/lpc-generator

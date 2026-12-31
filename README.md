@@ -12,9 +12,21 @@ O cadastro, as metas e o editor LPC já compilado funcionam sem Node.js. Para re
 O editor LPC usa os arquivos compilados em `lpc-generator/dist/` e deve ser aberto por HTTP (`http://localhost:8000`), não diretamente por `file://`. A pasta `assets/characters/` e os arquivos em `src/` são recursos legados opcionais, não necessários para carregar os componentes LPC. Versões do Node suportadas pelo upstream: 22.19+, 24.x ou 26+.
 
 ## Publicação online
-O site é publicado em https://metas.orlandotron.com.br pelo GitHub Pages a cada push na branch `main` (workflow `.github/workflows/pages.yml`). O `lpc-generator/` não fica no Git: o workflow baixa o Universal LPC no commit fixado em `LPC_REF`, compila o `dist/` e publica junto com o app, além de `CREDITS.csv` e `LICENSE`. Para atualizar o catálogo de personagens, troque o `LPC_REF`.
+O `lpc-generator/` não fica no Git. Os dois destinos abaixo baixam o Universal LPC no commit fixado em `deploy/lpc-ref.txt`, compilam o `dist/` e publicam junto com o app, além de `CREDITS.csv` e `LICENSE`. Para atualizar o catálogo de personagens, troque o SHA nesse arquivo.
 
-Mesmo online, cada pessoa tem os próprios dados no navegador que usa: não há servidor, sincronização nem ranking entre aparelhos.
+- **Produção — https://metas.orlandotron.com.br:** servidor próprio com Docker (`docker-compose.yml`): um container `nginx` com o site e um `cloudflared` com o túnel da Cloudflare. Nenhuma porta fica aberta na rede; o túnel encaminha `metas.orlandotron.com.br` para `http://web:80`.
+- **Prévia — https://orlandopardini.github.io/Metas-2027/:** GitHub Pages, publicado a cada push na `main` (`.github/workflows/pages.yml`).
+
+### Servidor
+O projeto fica clonado em `~/metas`. O token do túnel fica em `~/metas/.env` (`TUNNEL_TOKEN=...`, permissão 600, fora do Git). O cron do usuário roda `deploy/atualizar.sh` a cada 5 minutos: quando a `main` muda, ele reconstrói a imagem e troca o container; se o build falhar, o site anterior continua no ar e o log fica em `~/metas/atualizar.log`.
+
+```
+*/5 * * * * /home/orlando/metas/deploy/atualizar.sh >> /home/orlando/metas/atualizar.log 2>&1
+```
+
+Comandos úteis em `~/metas`: `docker compose ps`, `docker compose logs -f cloudflared`, `curl -I http://127.0.0.1:8088/`.
+
+Mesmo online, cada pessoa tem os próprios dados no navegador que usa: não há backend, sincronização nem ranking entre aparelhos.
 
 ## Arquivos
 - `index.html`: estrutura das telas e janelas modais.

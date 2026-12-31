@@ -1,0 +1,26 @@
+name: metas
+
+services:
+  web:
+    build: .
+    image: metas-web:local
+    restart: unless-stopped
+    # Só para testes no próprio servidor (curl http://127.0.0.1:8088).
+    # O público chega pelo túnel da Cloudflare, sem porta aberta na rede.
+    ports:
+      - "127.0.0.1:${PORTA_LOCAL:-8088}:80"
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1/"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+  cloudflared:
+    image: cloudflare/cloudflared:2026.12.2
+    command: tunnel --no-autoupdate run
+    environment:
+      TUNNEL_TOKEN: ${TUNNEL_TOKEN:?Defina TUNNEL_TOKEN no arquivo .env}
+    restart: unless-stopped
+    depends_on:
+      web:
+        condition: service_healthy
