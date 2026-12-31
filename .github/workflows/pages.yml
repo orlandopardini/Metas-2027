@@ -1,0 +1,86 @@
+name: Publicar no GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Uma publicação por vez; não cancela uma publicação já em andamento.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+env:
+  # Commit fixo do Universal LPC usado para gerar lpc-generator/dist.
+  # Para atualizar o catálogo de personagens, troque este SHA e publique de novo.
+  LPC_REPOSITORY: LiberatedPixelCup/Universal-LPC-Spritesheet-Character-Generator
+  LPC_REF: 3afd902e64b7d4a6adba1e418459ac1857f8c6b6
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar o Master-Prime
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Baixar o Universal LPC
+        uses: actions/checkout@v6
+        with:
+          repository: ${{ env.LPC_REPOSITORY }}
+          ref: ${{ env.LPC_REF }}
+          path: lpc-generator
+          persist-credentials: false
+
+      - name: Configurar o Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: lpc-generator/package-lock.json
+
+      - name: Compilar o catálogo LPC
+        working-directory: lpc-generator
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm run build
+
+      - name: Montar o site
+        run: |
+          mkdir -p _site/lpc-generator
+          cp index.html tokens.css styles.css character.css \
+             app.js app-core.mjs lpc-asset-store.js lpc-universal.js avatar-renderer.js \
+             _site/
+          cp -r lpc-generator/dist _site/lpc-generator/dist
+          # Créditos e licença exigidos pelos sprites LPC (link na tela do personagem).
+          cp lpc-generator/CREDITS.csv lpc-generator/LICENSE _site/lpc-generator/
+
+          for f in item-metadata.js layers-metadata.js index-metadata.js palette-metadata.js; do
+            test -s "_site/lpc-generator/dist/$f" || { echo "::error::Faltou lpc-generator/dist/$f"; exit 1; }
+          done
+          test -d _site/lpc-generator/dist/spritesheets || { echo "::error::Faltou lpc-generator/dist/spritesheets"; exit 1; }
+
+          echo "Arquivos: $(find _site -type f | wc -l) · Tamanho: $(du -sh _site | cut -f1)"
+
+      - name: Enviar o site
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publicar
+        id: deployment
+        uses: actions/deploy-pages@v5

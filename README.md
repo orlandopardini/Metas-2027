@@ -11,6 +11,11 @@ O cadastro, as metas e o editor LPC já compilado funcionam sem Node.js. Para re
 
 O editor LPC usa os arquivos compilados em `lpc-generator/dist/` e deve ser aberto por HTTP (`http://localhost:8000`), não diretamente por `file://`. A pasta `assets/characters/` e os arquivos em `src/` são recursos legados opcionais, não necessários para carregar os componentes LPC. Versões do Node suportadas pelo upstream: 22.19+, 24.x ou 26+.
 
+## Publicação online
+O site é publicado em https://metas.orlandotron.com.br pelo GitHub Pages a cada push na branch `main` (workflow `.github/workflows/pages.yml`). O `lpc-generator/` não fica no Git: o workflow baixa o Universal LPC no commit fixado em `LPC_REF`, compila o `dist/` e publica junto com o app, além de `CREDITS.csv` e `LICENSE`. Para atualizar o catálogo de personagens, troque o `LPC_REF`.
+
+Mesmo online, cada pessoa tem os próprios dados no navegador que usa: não há servidor, sincronização nem ranking entre aparelhos.
+
 ## Arquivos
 - `index.html`: estrutura das telas e janelas modais.
 - `styles.css`: identidade visual pixel-art responsiva.
